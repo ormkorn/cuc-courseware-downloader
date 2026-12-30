@@ -1,0 +1,24 @@
+const fs=require("fs"),vm=require("vm"),assert=require("assert/strict");
+const dir="extension/";
+JSON.parse(fs.readFileSync(dir+"manifest.json","utf8").replace(/^\uFEFF/,""));
+const site="https://courses.cuc.edu.cn", ctx={URL,location:new URL(site+"/course/123/learning-activity#/456"),getComputedStyle:()=>({visibility:"visible"})};
+const el={getClientRects:()=>[1],hasAttribute:()=>true};
+let frames=[],links=[];
+ctx.document={querySelectorAll:s=>s.startsWith("iframe")?frames:links};
+vm.runInNewContext(fs.readFileSync(dir+"files.js","utf8").replace(/run\(\);\s*$/,""),ctx);
+const check=()=>ctx.findCourseFiles().map(x=>x.filename).join(",");
+const media="https://media.courses.cuc.edu.cn/download/file/test?name=";
+const frame=url=>({...el,src:site+"/note-bene/pdf-viewer?file="+encodeURIComponent(url)});
+assert.equal(check(),"");
+frames=[frame(media+encodeURIComponent("复习重点.pdf"))];
+assert.equal(check(),"复习重点.pdf");
+frames.push(frame("https://media.courses.cuc.edu.cn.fake.example/download/file/test"));
+assert.equal(check(),"复习重点.pdf");
+links=[{...el,href:media+"A%3AB.pptx"}];
+assert.equal(check(),"复习重点.pdf,A_B.pptx");
+frames=[frame(media+"slides.pptx")];links=[];
+assert.equal(check(),"slides.pdf");
+ctx.location=new URL("https://example.org/course/1");
+assert.equal(check(),"");
+console.log("6 checks passed");
+

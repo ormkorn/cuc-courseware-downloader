@@ -1,0 +1,31 @@
+*{box-sizing:border-box}
+body{width:360px;margin:0;color:#192243;background:linear-gradient(155deg,#e9ecff,transparent 55%),#f6f7fc;font:14px/1.55 "Microsoft YaHei",sans-serif}
+header,.line,.meta,footer,button{display:flex;align-items:center}
+header{padding:20px 20px 0;gap:10px}
+strong{font-size:20px;letter-spacing:1px}
+header span{border-left:1px solid #c9cde0;padding-left:10px;color:#526080;font-size:13px}
+button{font:inherit;cursor:pointer;justify-content:center;border:0;transition:background .15s}
+button:focus-visible{outline:3px solid #7283fa;outline-offset:3px}
+svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#refresh{margin-left:auto;background:#ffffffad;color:#435180;width:32px;height:32px;border-radius:50%}
+#refresh:hover{background:white;color:#3649ed}
+main{padding:22px 20px 18px}
+.line,footer{justify-content:space-between}
+.line{margin-bottom:10px}
+h1,h2,p{margin:0}
+h1{font-size:15px}
+small,p,footer{font-size:12px;color:#626e89}
+#files{max-height:380px;overflow:auto;border-radius:16px}
+article,.empty{padding:16px;border-radius:16px;border:1px solid #e1e5f5;background:white}
+article+article{margin-top:10px}
+.meta{gap:13px}
+b{display:grid;place-items:end center;padding-bottom:6px;width:42px;height:50px;flex:none;clip-path:polygon(0 0,68% 0,100% 27%,100% 100%,0 100%);border-radius:7px;background:linear-gradient(45deg,transparent 50%,#ffbfc2 50%) top right/32% 27% no-repeat,#ffebed;color:#bf354b;font:700 13px Arial}
+b.ppt{color:#ad460e;background:#ffead9}
+h2{font-size:15px;overflow-wrap:anywhere;margin-bottom:2px}
+.save{gap:8px;width:100%;background:#3649ed;border-radius:11px;color:white;height:42px;font-weight:600;margin-top:16px}
+.save:hover{background:#2839ce}
+button:disabled{opacity:.6;cursor:wait}
+p:not(:empty){margin-top:12px}
+.empty{font-size:14px;text-align:center;padding:24px 12px;color:#465479}
+footer{padding:13px 20px;border-top:1px solid #e3e6f3}
+footer span{font:12px Consolas,monospace}

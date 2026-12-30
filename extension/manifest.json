@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "cuc畅课下载",
+  "version": "1.1.0",
+  "description": "仅在点击时识别中传畅课当前打开的预览文件或页面提供的演示文稿下载链接。",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "cuc畅课下载",
+    "default_icon": {
+      "32": "icons/32.png",
+      "16": "icons/16.png",
+      "128": "icons/128.png",
+      "48": "icons/48.png"
+    }
+  },
+  "icons": {
+    "32": "icons/32.png",
+    "16": "icons/16.png",
+    "128": "icons/128.png",
+    "48": "icons/48.png"
+  }
+}
